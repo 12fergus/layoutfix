@@ -1,0 +1,11 @@
+bin/
+obj/
+artifacts/
+.vs/
+*.user
+TestResults/
+build.log
+build.done
+publish.log
+commit-message.txt
+publish-to-github.cmd

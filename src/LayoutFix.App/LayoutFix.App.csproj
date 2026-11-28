@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <!-- Only for NotifyIcon (system tray + notifications); part of the Windows Desktop runtime, no NuGet package. -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <AssemblyName>LayoutFix</AssemblyName>
+    <RootNamespace>LayoutFix.App</RootNamespace>
+    <ApplicationIcon>Resources\layoutfix.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyTitle>LayoutFix</AssemblyTitle>
+    <Description>Fixes text typed in the wrong keyboard layout (English, Hebrew, Russian) and cleans mixed RTL/LTR text.</Description>
+    <!-- WPF reads per-monitor DPI awareness from app.manifest; the WinForms analyzer suggestion does not apply. -->
+    <NoWarn>$(NoWarn);WFAC010</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Resources\layoutfix.ico" />
+    <Resource Include="Resources\tray.ico" />
+    <Resource Include="Resources\tray-paused.ico" />
+    <Resource Include="Resources\layoutfix-256.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\LayoutFix.Core\LayoutFix.Core.csproj" />
+  </ItemGroup>
+</Project>
