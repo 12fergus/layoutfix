@@ -68,11 +68,19 @@ public partial class App : Application
         tray.CleanClipboardRequested += (_, _) => _actions?.RunOnClipboard(TextAction.CleanBidi);
         tray.PauseToggled += (_, _) => settingsService.Update(s => s with { HotkeysPaused = !s.HotkeysPaused });
         tray.ExitRequested += (_, _) => Dispatcher.InvokeAsync(ExitApplication);
-        settingsService.Changed += (_, _) => ui.Post(ApplyHotkeys);
+        settingsService.Changed += (_, s) => ui.Post(() =>
+        {
+            ApplyHotkeys();
+            if (s.KeepTrayIconVisible)
+            {
+                TrayIconPromoter.TryPromote(Environment.ProcessPath);
+            }
+        });
 
         _guard.ListenForActivation(() => ui.Post(ShowSettings));
         SyncStartupRegistration(settingsService.Current);
         ApplyHotkeys();
+        PromoteTrayIconSoon();
 
         if (firstRun)
         {
@@ -135,6 +143,24 @@ public partial class App : Application
         window.Closed += (_, _) => _settingsWindow = null;
         window.Show();
         window.Activate();
+    }
+
+    /// <summary>Pins the tray icon next to the clock (Windows 11). Windows creates its entry a few seconds after the icon first appears.</summary>
+    private async void PromoteTrayIconSoon()
+    {
+        foreach (var seconds in new[] { 3, 15 })
+        {
+            await Task.Delay(TimeSpan.FromSeconds(seconds));
+            if (_exiting || _settings?.Current.KeepTrayIconVisible != true)
+            {
+                return;
+            }
+
+            if (TrayIconPromoter.TryPromote(Environment.ProcessPath))
+            {
+                return;
+            }
+        }
     }
 
     private void SyncStartupRegistration(AppSettings settings)

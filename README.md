@@ -29,6 +29,8 @@ Shortcuts can be changed in Settings: Ctrl+Shift+F9–F12, Pause, Shift+Pause, C
 
 The tray menu also has **Fix layout of clipboard text** and **Clean clipboard text**. These work on what you copied, without touching any app, which is handy where the shortcuts can't reach.
 
+On Windows 11 the tray icon is kept next to the clock rather than under the ^ arrow. You can turn this off in Settings ("Always show the tray icon next to the clock").
+
 The Settings window has a **Try it** box: type or paste anything and see what each action would do.
 
 ### How it works and its limits

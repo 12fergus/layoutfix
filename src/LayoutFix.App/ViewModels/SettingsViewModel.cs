@@ -23,6 +23,7 @@ public sealed class SettingsViewModel : ViewModelBase
     private bool _restoreClipboard;
     private bool _showNotifications;
     private bool _launchWithWindows;
+    private bool _keepTrayIconVisible;
     private string _tryText = "ghbdtn akuo руддщ";
     private string _tryResult = string.Empty;
     private string? _error;
@@ -43,6 +44,7 @@ public sealed class SettingsViewModel : ViewModelBase
         _restoreClipboard = s.RestoreClipboard;
         _showNotifications = s.ShowNotifications;
         _launchWithWindows = s.LaunchWithWindows;
+        _keepTrayIconVisible = s.KeepTrayIconVisible;
         UpdateTryResult();
     }
 
@@ -60,6 +62,7 @@ public sealed class SettingsViewModel : ViewModelBase
     public bool RestoreClipboard { get => _restoreClipboard; set => SetProperty(ref _restoreClipboard, value); }
     public bool ShowNotifications { get => _showNotifications; set => SetProperty(ref _showNotifications, value); }
     public bool LaunchWithWindows { get => _launchWithWindows; set => SetProperty(ref _launchWithWindows, value); }
+    public bool KeepTrayIconVisible { get => _keepTrayIconVisible; set => SetProperty(ref _keepTrayIconVisible, value); }
 
     public string TryText
     {
@@ -131,6 +134,7 @@ public sealed class SettingsViewModel : ViewModelBase
                 RestoreClipboard = RestoreClipboard,
                 ShowNotifications = ShowNotifications,
                 LaunchWithWindows = launch,
+                KeepTrayIconVisible = KeepTrayIconVisible,
             });
         }
         catch (Exception ex) when (ex is UnauthorizedAccessException or System.IO.IOException)

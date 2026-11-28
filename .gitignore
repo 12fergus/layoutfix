@@ -9,3 +9,5 @@ build.done
 publish.log
 commit-message.txt
 publish-to-github.cmd
+install-all.log
+commit-message-2.txt

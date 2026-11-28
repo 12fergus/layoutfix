@@ -59,6 +59,7 @@
             <CheckBox IsChecked="{Binding RestoreClipboard}" Content="Restore my clipboard afterwards" />
             <CheckBox IsChecked="{Binding ShowNotifications}" Content="Show notifications (warnings are always shown)" />
             <CheckBox IsChecked="{Binding LaunchWithWindows}" Content="Launch with Windows" />
+            <CheckBox IsChecked="{Binding KeepTrayIconVisible}" Content="Always show the tray icon next to the clock" />
 
             <TextBlock Text="TRY IT" Style="{StaticResource SectionLabel}" Margin="0,8,0,8" />
             <TextBox Text="{Binding TryText, UpdateSourceTrigger=PropertyChanged}" HorizontalContentAlignment="Left"

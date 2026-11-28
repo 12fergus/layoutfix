@@ -24,6 +24,9 @@ public sealed record AppSettings
     public bool RestoreClipboard { get; init; } = true;
 
     public bool ShowNotifications { get; init; } = true;
+
+    /// <summary>Keep the tray icon next to the clock instead of under the ^ overflow (Windows 11).</summary>
+    public bool KeepTrayIconVisible { get; init; } = true;
     public bool HotkeysPaused { get; init; }
 
     public AppSettings Normalize()
